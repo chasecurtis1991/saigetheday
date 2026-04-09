@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saige The Day</title>
+  <meta name="description" content="Saige The Day was founded to honor our late Daughter, Aria Saige Reyes. Supporting NICU families through Aria's Book Nook at Dolly Parton Children's Hospital." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- Preload script font to prevent layout shift -->
+  <link rel="preload" href="https://fonts.gstatic.com/s/greatvibes/v15/RWm0oL6uDs8qbOAgj4H6XPrL_ZCO.woff2" as="font" type="font/woff2" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lato:ital,wght@0,300;0,400;0,700;1,300;1,400&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       DESIGN TOKENS — Pink / White palette
+    ============================================================ */
+    :root {
+      --color-bg:          #f9f0f0;
+      --color-hero:        #ebd5d5;
+      --color-pink:        #d4a0a0;
+      --color-pink-deep:   #b87878;
+      --color-pink-dark:   #a06060;
+      --color-blush:       #f2e0e0;
+      --color-rose:        #c98a8a;
+      --color-white:       #ffffff;
+      --color-cream:       #fdf8f6;
+      --color-text:        #4a2c2c;
+      --color-text-light:  #6b4444;
+      --color-text-muted:  #9a7070;
+      --color-card:        #ffffff;
+      --color-card-alt:    #f5e6e6;
+      --color-donate:      #c97070;
+      --color-donate-hover:#a85555;
+
+      --font-script:       'Great Vibes', cursive;
+      --font-body:         'Lato', sans-serif;
+
+      --radius-card:       22px;
+      --radius-img:        18px;
+      --radius-btn:        50px;
+
+      --max-width:         960px;
+    }
+
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--color-bg);
+      color: var(--color-text);
+      line-height: 1.7;
+      font-size: 16px;
+      overflow-x: hidden;
+    }
+
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; text-decoration: none; }
+
+    /* ============================================================
+       SCROLL ANIMATIONS — only active when JS adds .anim-ready to body
+    ============================================================ */
+    body.anim-ready .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body.anim-ready .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    body.anim-ready .reveal-left {
+      opacity: 0;
+      transform: translateX(-50px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body.anim-ready .reveal-left.is-visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    body.anim-ready .reveal-right {
+      opacity: 0;
+      transform: translateX(50px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body.anim-ready .reveal-right.is-visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    body.anim-ready .reveal-scale {
+      opacity: 0;
+      transform: scale(0.9);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    body.anim-ready .reveal-scale.is-visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Stagger children */
+    body.anim-ready .stagger > * {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    body.anim-ready .stagger.is-visible > *:nth-child(1) { transition-delay: 0.05s; opacity: 1; transform: translateY(0); }
+    body.anim-ready .stagger.is-visible > *:nth-child(2) { transition-delay: 0.15s; opacity: 1; transform: translateY(0); }
+    body.anim-ready .stagger.is-visible > *:nth-child(3) { transition-delay: 0.25s; opacity: 1; transform: translateY(0); }
+    body.anim-ready .stagger.is-visible > *:nth-child(4) { transition-delay: 0.35s; opacity: 1; transform: translateY(0); }
+
+    /* ============================================================
+       NAVIGATION
+    ============================================================ */
+    .nav {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 22px 32px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .nav__links {
+      display: flex;
+      gap: 40px;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav__links a {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 400;
+      color: var(--color-text);
+      letter-spacing: 0.04em;
+      text-transform: capitalize;
+      position: relative;
+      padding: 4px 0;
+      transition: color 0.3s ease;
+    }
+
+    .nav__links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, var(--color-rose), transparent);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .nav__links a:hover {
+      color: var(--color-pink-dark);
+    }
+
+    .nav__links a:hover::after {
+      transform: scaleX(1);
+    }
+
+    .nav__butterfly {
+      display: none;
+      line-height: 0;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      flex-shrink: 0;
+    }
+
+    .nav__butterfly svg {
+      width: 26px;
+      height: 26px;
+    }
+
+    .nav__hamburger {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      flex-direction: column;
+      gap: 5px;
+      padding: 4px;
+      position: absolute;
+      right: 24px;
+      top: 22px;
+      z-index: 210;
+    }
+
+    .nav__hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--color-text);
+      border-radius: 2px;
+      transition: transform 0.3s, opacity 0.3s;
+    }
+
+    .nav__hamburger.is-active span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .nav__hamburger.is-active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .nav__hamburger.is-active span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* ============================================================
+       HERO SECTION
+    ============================================================ */
+    .hero {
+      background: linear-gradient(135deg, var(--color-hero) 0%, var(--color-blush) 50%, var(--color-bg) 100%);
+      padding: 120px 28px 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Subtle floating particles */
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -100px;
+      right: -100px;
+      width: 400px;
+      height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,138,138,0.15) 0%, transparent 70%);
+      animation: float-slow 12s ease-in-out infinite;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -80px;
+      left: -80px;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(212,160,160,0.12) 0%, transparent 70%);
+      animation: float-slow 10s ease-in-out infinite reverse;
+    }
+
+    @keyframes float-slow {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(20px, -30px); }
+    }
+
+    .hero__inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero__text {
+      animation: hero-fade-in 1.2s ease both;
+    }
+
+    @keyframes hero-fade-in {
+      from { opacity: 0.3; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero__title {
+      font-family: var(--font-script);
+      font-size: clamp(3.6rem, 9vw, 6.2rem);
+      line-height: 1.05;
+      color: var(--color-text);
+      margin-bottom: 24px;
+    }
+
+    .hero__subtitle {
+      font-size: 1rem;
+      color: var(--color-text-light);
+      font-weight: 300;
+      line-height: 1.75;
+      max-width: 380px;
+      margin-bottom: 32px;
+    }
+
+    .hero__cta-inline {
+      display: inline-block;
+    }
+
+    .hero__images {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      align-items: center;
+      animation: hero-images-in 1.4s ease 0.3s both;
+    }
+
+    @keyframes hero-images-in {
+      from { opacity: 0.3; transform: translateX(30px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+
+    .hero__img-hands {
+      width: 100%;
+      border-radius: var(--radius-img);
+      object-fit: cover;
+      aspect-ratio: 16/9;
+      box-shadow: 0 8px 32px rgba(74, 44, 44, 0.12);
+    }
+
+    .hero__img-aria {
+      width: 82%;
+      border-radius: var(--radius-img);
+      object-fit: cover;
+      aspect-ratio: 1/1;
+      border: 5px solid rgba(255,255,255,0.6);
+      box-shadow: 0 12px 40px rgba(74, 44, 44, 0.15);
+      transition: transform 0.4s ease;
+    }
+
+    .hero__img-aria:hover {
+      transform: scale(1.02);
+    }
+
+    /* Butterfly decoration */
+    .hero__butterfly {
+      display: inline-block;
+      margin-left: 8px;
+      vertical-align: middle;
+      opacity: 0.5;
+      animation: butterfly-float 4s ease-in-out infinite;
+    }
+
+    @keyframes butterfly-float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      25% { transform: translateY(-6px) rotate(3deg); }
+      75% { transform: translateY(4px) rotate(-2deg); }
+    }
+
+    .hero__butterfly .wing-left,
+    .hero__butterfly .wing-right {
+      transform-origin: 30px 30px;
+      animation: flap-wing 2.4s ease-in-out infinite;
+    }
+
+    @keyframes flap-wing {
+      0%, 100% { transform: scaleX(1); }
+      50% { transform: scaleX(0.55); }
+    }
+
+    /* ============================================================
+       BUTTONS
+    ============================================================ */
+    .btn {
+      display: inline-block;
+      padding: 14px 40px;
+      border-radius: var(--radius-btn);
+      font-family: var(--font-body);
+      font-size: 0.93rem;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      border: none;
+      text-align: center;
+    }
+
+    .btn--story {
+      background-color: var(--color-pink);
+      color: var(--color-white);
+    }
+
+    .btn--story:hover {
+      background-color: var(--color-pink-deep);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(184, 120, 120, 0.35);
+    }
+
+    .btn--donate {
+      background-color: var(--color-donate);
+      color: var(--color-white);
+      font-size: 1rem;
+      padding: 16px 48px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      box-shadow: 0 4px 18px rgba(201, 112, 112, 0.35);
+    }
+
+    .btn--donate:hover {
+      background-color: var(--color-donate-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(168, 85, 85, 0.45);
+    }
+
+    /* ============================================================
+       SECTION WRAPPER
+    ============================================================ */
+    .section {
+      padding: 64px 28px;
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    .section--tight { padding-top: 0; }
+
+    /* ============================================================
+       STORY INTRO SECTION
+    ============================================================ */
+    .story-intro {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .story-card {
+      background-color: var(--color-card);
+      border-radius: var(--radius-card);
+      padding: 38px 32px;
+      text-align: center;
+      box-shadow: 0 4px 24px rgba(74, 44, 44, 0.06);
+    }
+
+    .story-card__title {
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 22px;
+      line-height: 1.45;
+      color: var(--color-pink-dark);
+    }
+
+    .story-card__title sup {
+      font-size: 0.6em;
+      vertical-align: super;
+    }
+
+    .story-card__divider {
+      width: 50px;
+      height: 2px;
+      background: var(--color-pink);
+      margin: 0 auto 22px;
+      border: none;
+    }
+
+    .story-card__text {
+      font-size: 0.93rem;
+      color: var(--color-text-light);
+      font-weight: 300;
+      line-height: 1.82;
+      text-align: center;
+    }
+
+    .story-card__text p + p { margin-top: 18px; }
+
+    .story-photos {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .story-photos img {
+      width: 100%;
+      border-radius: var(--radius-img);
+      object-fit: cover;
+      aspect-ratio: 4/3;
+      box-shadow: 0 4px 20px rgba(74, 44, 44, 0.08);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .story-photos img:hover {
+      transform: scale(1.02);
+      box-shadow: 0 8px 30px rgba(74, 44, 44, 0.14);
+    }
+
+    /* ============================================================
+       PHOTO GRID (3-column)
+    ============================================================ */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .photo-grid img {
+      width: 100%;
+      border-radius: var(--radius-img);
+      object-fit: cover;
+      aspect-ratio: 3/4;
+      box-shadow: 0 4px 20px rgba(74, 44, 44, 0.08);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .photo-grid img:hover {
+      transform: scale(1.03);
+      box-shadow: 0 8px 30px rgba(74, 44, 44, 0.14);
+    }
+
+    /* ============================================================
+       EXTENDED STORY SECTION
+    ============================================================ */
+    .story-extended {
+      background-color: var(--color-card);
+      border-radius: var(--radius-card);
+      padding: 44px 42px;
+      font-size: 0.95rem;
+      color: var(--color-text-light);
+      font-weight: 300;
+      line-height: 1.85;
+      text-align: center;
+      box-shadow: 0 4px 24px rgba(74, 44, 44, 0.06);
+    }
+
+    .story-extended p + p { margin-top: 20px; }
+
+    .story-extended a {
+      color: var(--color-pink-dark);
+      font-weight: 700;
+    }
+
+    .how-card__cta {
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    /* ============================================================
+       HOW IT WORKS SECTION
+    ============================================================ */
+    .how-section {
+      padding: 48px 28px 64px;
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    .how-card {
+      background: linear-gradient(135deg, var(--color-card-alt) 0%, var(--color-blush) 100%);
+      border-radius: var(--radius-card);
+      padding: 48px 42px;
+      box-shadow: 0 4px 24px rgba(74, 44, 44, 0.06);
+    }
+
+    .how-card__title {
+      font-family: var(--font-script);
+      font-size: clamp(2.2rem, 5vw, 3rem);
+      text-align: center;
+      margin-bottom: 36px;
+      color: var(--color-pink-dark);
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      text-align: center;
+    }
+
+    .step__number {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background-color: var(--color-pink);
+      color: var(--color-white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin: 0 auto 14px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .step:hover .step__number {
+      transform: scale(1.1);
+      box-shadow: 0 4px 16px rgba(212, 160, 160, 0.4);
+    }
+
+    .step__title {
+      font-weight: 700;
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+      color: var(--color-text);
+    }
+
+    .step__text {
+      font-size: 0.87rem;
+      color: var(--color-text-light);
+      font-weight: 300;
+      line-height: 1.65;
+    }
+
+    /* ============================================================
+       CLOSING SECTION
+    ============================================================ */
+    .closing {
+      text-align: center;
+      padding: 48px 28px 20px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .closing__text {
+      font-size: 1rem;
+      color: var(--color-text-light);
+      font-weight: 300;
+      line-height: 1.85;
+      margin-bottom: 28px;
+    }
+
+    .closing__signature {
+      font-size: 1rem;
+      color: var(--color-text);
+      line-height: 1.9;
+      font-weight: 400;
+    }
+
+    /* ============================================================
+       BUTTERFLY DECORATION
+    ============================================================ */
+    .butterfly-dec {
+      text-align: center;
+      padding: 20px 0 10px;
+    }
+
+    .butterfly-dec .wing-left,
+    .butterfly-dec .wing-right {
+      transform-origin: 40px 40px;
+      animation: flap-wing-slow 3.6s ease-in-out infinite;
+    }
+
+    @keyframes flap-wing-slow {
+      0%, 100% { transform: scaleX(1); }
+      50% { transform: scaleX(0.55); }
+    }
+
+    /* ============================================================
+       DIVIDER
+    ============================================================ */
+    .divider {
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--color-pink), transparent);
+      margin: 0 28px;
+      max-width: var(--max-width);
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* ============================================================
+       CONTACT / FOOTER
+    ============================================================ */
+    .contact {
+      text-align: center;
+      padding: 28px 20px 56px;
+    }
+
+    .contact__label {
+      font-size: 0.95rem;
+      color: var(--color-text-muted);
+      font-weight: 300;
+      margin-bottom: 4px;
+    }
+
+    .contact__email {
+      font-size: 1rem;
+      color: var(--color-pink-dark);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: color 0.25s;
+    }
+
+    .contact__email:hover { color: var(--color-donate-hover); }
+
+    .contact__social {
+      margin-top: 12px;
+      font-size: 0.9rem;
+      color: var(--color-text-muted);
+      font-weight: 300;
+    }
+
+    .contact__social a {
+      color: var(--color-pink-dark);
+      font-weight: 700;
+      transition: color 0.25s;
+    }
+
+    .contact__social a:hover { color: var(--color-donate-hover); }
+
+    .footer {
+      background-color: var(--color-hero);
+      text-align: center;
+      padding: 20px;
+      font-size: 0.78rem;
+      color: var(--color-text-muted);
+    }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width: 680px) {
+      .nav {
+        position: fixed;
+        padding: 16px 20px;
+        min-height: 72px;
+        background: rgba(242, 224, 224, 0.88);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(74, 44, 44, 0.1);
+        box-shadow: 0 4px 14px rgba(74, 44, 44, 0.06);
+      }
+
+      .nav__links {
+        display: flex;
+        position: fixed;
+        top: 72px;
+        left: 0;
+        right: 0;
+        background: rgba(242, 224, 224, 0.94);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        flex-direction: column;
+        justify-content: flex-start;
+        padding: 20px 24px 24px;
+        gap: 16px;
+        text-align: center;
+        border-bottom: 1px solid rgba(74, 44, 44, 0.1);
+        border-radius: 0;
+        box-shadow: 0 8px 26px rgba(74, 44, 44, 0.12);
+        z-index: 180;
+        opacity: 0;
+        transform: translateY(-14px);
+        visibility: hidden;
+        pointer-events: none;
+        transition:
+          opacity 0.24s ease,
+          transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1),
+          visibility 0s linear 0.24s;
+      }
+
+      .nav__links.is-open {
+        opacity: 1;
+        transform: translateY(0);
+        visibility: visible;
+        pointer-events: auto;
+        transition:
+          opacity 0.24s ease,
+          transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+          visibility 0s linear 0s;
+      }
+
+      .nav__links li {
+        opacity: 0;
+        transform: translateY(-8px);
+        transition: opacity 0.24s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .nav__links.is-open li {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .nav__links a {
+        font-size: 1.2rem;
+        padding: 12px 20px;
+      }
+
+      .nav__links a::after {
+        bottom: 6px;
+      }
+
+      .nav__links.is-open li:nth-child(1) { transition-delay: 0.06s; }
+      .nav__links.is-open li:nth-child(2) { transition-delay: 0.12s; }
+      .nav__links.is-open li:nth-child(3) { transition-delay: 0.18s; }
+
+      .nav__links:not(.is-open) li {
+        transition-delay: 0s;
+      }
+
+      .nav__butterfly {
+        display: flex;
+        width: 42px;
+        height: 42px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.56);
+        border: 1px solid rgba(74, 44, 44, 0.14);
+      }
+      .nav__hamburger {
+        display: flex;
+        position: fixed;
+        right: 20px;
+        top: 16px;
+        width: 40px;
+        height: 40px;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .hero {
+        padding-top: 120px;
+        min-height: auto;
+      }
+
+      .hero__inner {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .hero__img-aria { width: 75%; }
+
+      .hero__title {
+        font-size: clamp(2.8rem, 12vw, 4rem);
+        text-align: center;
+      }
+
+      .hero__subtitle { text-align: center; margin: 0 auto 24px; }
+      .hero__cta-inline { display: block; text-align: center; }
+
+      /* Mobile anchor offset so fixed nav doesn't cover section headings */
+      #stories,
+      #book-nook,
+      #contact {
+        scroll-margin-top: 72px;
+      }
+
+      .story-intro { grid-template-columns: 1fr; }
+
+      .photo-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .photo-grid img { aspect-ratio: 3/4; }
+
+      .steps { grid-template-columns: 1fr; gap: 24px; }
+
+      .story-extended,
+      .how-card { padding: 28px 22px; }
+
+      .section { padding: 40px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       NAVIGATION — blended into hero
+  ============================================================ -->
+  <nav class="nav">
+    <button class="nav__hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav__butterfly" aria-hidden="true">
+      <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M30 30 C18 12, 3 9, 6 24 C9 36, 21 33, 30 30Z" stroke="rgba(74,44,44,0.66)" stroke-width="1.2" fill="rgba(201,138,138,0.24)"/>
+        <path d="M30 30 C42 12, 57 9, 54 24 C51 36, 39 33, 30 30Z" stroke="rgba(74,44,44,0.66)" stroke-width="1.2" fill="rgba(201,138,138,0.24)"/>
+        <path d="M30 30 C21 39, 12 48, 18 51 C24 53, 29 42, 30 30Z" stroke="rgba(74,44,44,0.66)" stroke-width="1.2" fill="rgba(201,138,138,0.24)"/>
+        <path d="M30 30 C39 39, 48 48, 42 51 C36 53, 31 42, 30 30Z" stroke="rgba(74,44,44,0.66)" stroke-width="1.2" fill="rgba(201,138,138,0.24)"/>
+        <line x1="30" y1="27" x2="27" y2="21" stroke="rgba(74,44,44,0.58)" stroke-width="0.8"/>
+        <line x1="30" y1="27" x2="33" y2="21" stroke="rgba(74,44,44,0.58)" stroke-width="0.8"/>
+      </svg>
+    </div>
+    <ul class="nav__links" id="nav-links">
+      <li><a href="#stories">Our Story</a></li>
+      <li><a href="#book-nook">Aria's Book Nook</a></li>
+      <li><a href="#contact">Contact us</a></li>
+    </ul>
+  </nav>
+
+  <!-- ============================================================
+       HERO SECTION
+  ============================================================ -->
+  <section class="hero" id="home">
+    <div class="hero__inner">
+      <div class="hero__text">
+        <h1 class="hero__title">
+          Welcome<br>to Our<br>Family
+          <span class="hero__butterfly" aria-hidden="true">
+            <svg width="44" height="44" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <g class="wing-left">
+                <path d="M30 30 C18 12, 3 9, 6 24 C9 36, 21 33, 30 30Z" stroke="rgba(74,44,44,0.66)" stroke-width="1.5" fill="rgba(201,138,138,0.24)"/>
+                <path d="M30 30 C21 39, 12 48, 18 51 C24 53, 29 42, 30 30Z" stroke="rgba(74,44,44,0.66)" stroke-width="1.5" fill="rgba(201,138,138,0.24)"/>
+              </g>
+              <g class="wing-right">
+                <path d="M30 30 C42 12, 57 9, 54 24 C51 36, 39 33, 30 30Z" stroke="rgba(74,44,44,0.66)" stroke-width="1.5" fill="rgba(201,138,138,0.24)"/>
+                <path d="M30 30 C39 39, 48 48, 42 51 C36 53, 31 42, 30 30Z" stroke="rgba(74,44,44,0.66)" stroke-width="1.5" fill="rgba(201,138,138,0.24)"/>
+              </g>
+              <line x1="30" y1="27" x2="27" y2="21" stroke="rgba(74,44,44,0.58)" stroke-width="0.8"/>
+              <line x1="30" y1="27" x2="33" y2="21" stroke="rgba(74,44,44,0.58)" stroke-width="0.8"/>
+            </svg>
+          </span>
+        </h1>
+        <p class="hero__subtitle">
+          Saige The Day was founded to honor our late Daughter, Aria Saige Reyes. Our Heavenly Angel.
+        </p>
+        <div class="hero__cta-inline">
+          <a href="#stories" class="btn btn--story">Discover Our Story</a>
+        </div>
+      </div>
+      <div class="hero__images">
+        <img
+          class="hero__img-hands"
+          src="images/e9f76f11a8cd661962b6f3607cb930c8.jpg"
+          alt="Family hands holding together in the NICU"
+          loading="eager"
+        />
+        <img
+          class="hero__img-aria"
+          src="images/756d060e8ab309f66153ce01c2498dd2.png"
+          alt="Aria Saige Reyes in her personalized swaddle"
+          loading="eager"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       STORY SECTION
+  ============================================================ -->
+  <section class="section" id="stories">
+    <div class="story-intro">
+      <div class="story-card reveal-left">
+        <h2 class="story-card__title">
+          Our Story Began June<br>16<sup>th</sup> 2022
+        </h2>
+        <hr class="story-card__divider" />
+        <div class="story-card__text">
+          <p>
+            Our little beauty Aria Saige Reyes was born into the world, boldly and fiercely!
+            At birth, she had many issues and was admitted to the NICU at Dolly Parton
+            Children's Hospital that same day.
+          </p>
+          <p>
+            She was born with a rare and complicated chromosomal abnormality,
+            9p Deletion &amp; 3q Duplication. The days following her 12 weeks of life in the
+            NICU were filled with so many questions, emotions and fear. Our lives revolved
+            around that NICU and trying to understand what was going on.
+          </p>
+        </div>
+      </div>
+
+      <div class="story-photos reveal-right">
+        <img
+          src="images/ecb5312d1e5dd5532fc09c9233a613bd.jpg"
+          alt="Aria in the NICU"
+          loading="lazy"
+        />
+        <img
+          src="images/7aa89dda7659aa96cd453d84f4dc887f.jpg"
+          alt="Father with Aria in the NICU"
+          loading="lazy"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       NICU FAMILY PHOTOS (3-column)
+  ============================================================ -->
+  <section class="section section--tight">
+    <div class="photo-grid stagger">
+      <img
+        src="images/8d9db2d7f1975dd26fffb4c26e8249f1.jpg"
+        alt="Mom and daughter with Aria in the NICU"
+        loading="lazy"
+      />
+      <img
+        src="images/12d376cd991c34ccf12b85c774aea8b7.jpg"
+        alt="Father with Aria in the NICU"
+        loading="lazy"
+      />
+      <img
+        src="images/bbb242b81a75bec4948fdb8b9b8a3ec4.jpg"
+        alt="Mom with Aria in the NICU"
+        loading="lazy"
+      />
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ============================================================
+       EXTENDED STORY
+  ============================================================ -->
+  <section class="section">
+    <div class="story-extended reveal">
+      <p>
+        Our 12 weeks living in the NICU remains one of the most difficult times of our lives as individuals
+        and as a family, especially being divided many times throughout our journey. We clung to the
+        relationships and bonds we built with the nurses and staff — reading books every day was our escape!
+        Discussing the books we were all reading gave us all a bond outside of the tragedy of being in the
+        NICU and real life. I looked forward to trading my books with the nurses and staff, and hearing all
+        the new suggestions they had!
+      </p>
+      <p>
+        Aria Saige Reyes passed away on June 13<sup>th</sup> 2022, and in her memory we would love for everyone
+        in the NICU to feel the joy and escape we felt while reading during those lonely and so very hard
+        days and nights. It truly got us by!
+      </p>
+      <p>
+        If you were in the NICU at Dolly Parton Children's Hospital and Aria's Book Nook spoke to your
+        heart — or our story touched or impacted your life by reading a book during your stay — we'd love for
+        you to pay it forward and replenish a book back to Aria's Book Nook for a future NICU parent!
+      </p>
+      <p>
+        You can also follow us on Instagram and Facebook at
+        <a href="https://www.instagram.com/saigetheday" target="_blank" rel="noopener noreferrer">@saigetheday</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FAMILY PORTRAIT PHOTOS (3-column)
+  ============================================================ -->
+  <section class="section section--tight">
+    <div class="photo-grid stagger">
+      <img
+        src="images/20611bf9f0d79dffb37b19366d5ea274.jpg"
+        alt="The Reyes family"
+        loading="lazy"
+      />
+      <img
+        src="images/ec404d37530a8fbcfbd6f625eb73e0bd.jpg"
+        alt="The Reyes family portrait"
+        loading="lazy"
+      />
+      <img
+        src="images/d72f8436165cc00126fde84142a0ca5c.jpg"
+        alt="Father with Aria in the NICU"
+        loading="lazy"
+      />
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ============================================================
+       HOW IT WORKS / DONATE
+  ============================================================ -->
+  <section class="how-section" id="book-nook">
+    <div class="how-card reveal-scale">
+      <h2 class="how-card__title">Aria's Book Nook</h2>
+      <div class="steps stagger">
+        <div class="step">
+          <div class="step__number">1</div>
+          <div class="step__title">Visit the Amazon Wishlist</div>
+          <p class="step__text">Browse our curated Amazon wishlist — books hand-picked to bring comfort and escape to NICU families.</p>
+        </div>
+        <div class="step">
+          <div class="step__number">2</div>
+          <div class="step__title">Choose a Book</div>
+          <p class="step__text">Select any book you'd like to donate. Your purchase ships directly to us and goes straight to the NICU.</p>
+        </div>
+        <div class="step">
+          <div class="step__number">3</div>
+          <div class="step__title">Pay It Forward</div>
+          <p class="step__text">Your book becomes part of Aria's Book Nook — giving another NICU family the same comfort reading gave us.</p>
+        </div>
+      </div>
+      <div class="how-card__cta">
+        <a
+          href="https://www.amazon.com/hz/wishlist/ls/1WNE1QOZW5R3N?ref_=wl_share"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn--donate"
+        >
+          Donate a Book
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ============================================================
+       CLOSING MESSAGE
+  ============================================================ -->
+  <section class="closing reveal">
+    <p class="closing__text">
+      While every day is a challenge to move forward without Aria in our lives, we keep growing in our
+      Faith and let God lead us where He wants us. We have been through so much as a family — our
+      bond is unbreakable. If you find yourself struggling in this new season of life in the NICU,
+      please feel free to reach out to us.
+    </p>
+    <p class="closing__signature">
+      God Bless,<br>
+      Freddie, Lara, Ava &amp; Aria Reyes
+    </p>
+  </section>
+
+  <!-- Butterfly decoration -->
+  <div class="butterfly-dec" aria-hidden="true">
+    <svg width="64" height="64" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g class="wing-left">
+        <path d="M40 40 C24 16, 4 12, 8 32 C12 48, 28 44, 40 40Z" stroke="rgba(201,138,138,0.7)" stroke-width="1.5" fill="rgba(201,138,138,0.2)"/>
+        <path d="M40 40 C28 52, 16 64, 24 68 C32 71, 38.5 56, 40 40Z" stroke="rgba(201,138,138,0.7)" stroke-width="1.5" fill="rgba(201,138,138,0.2)"/>
+      </g>
+      <g class="wing-right">
+        <path d="M40 40 C56 16, 76 12, 72 32 C68 48, 52 44, 40 40Z" stroke="rgba(201,138,138,0.7)" stroke-width="1.5" fill="rgba(201,138,138,0.2)"/>
+        <path d="M40 40 C52 52, 64 64, 56 68 C48 71, 41.5 56, 40 40Z" stroke="rgba(201,138,138,0.7)" stroke-width="1.5" fill="rgba(201,138,138,0.2)"/>
+      </g>
+      <line x1="40" y1="36" x2="36" y2="28" stroke="rgba(201,138,138,0.6)" stroke-width="1"/>
+      <line x1="40" y1="36" x2="44" y2="28" stroke="rgba(201,138,138,0.6)" stroke-width="1"/>
+    </svg>
+  </div>
+
+  <!-- ============================================================
+       CONTACT
+  ============================================================ -->
+  <section class="contact reveal" id="contact">
+    <p class="contact__label">Contact us at</p>
+    <a href="mailto:saigetheday@gmail.com" class="contact__email">saigetheday@gmail.com</a>
+    <p class="contact__social">
+      Follow us on Instagram &amp; Facebook:
+      <a href="https://www.instagram.com/saigetheday" target="_blank" rel="noopener noreferrer">@saigetheday</a>
+    </p>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="footer">
+    <p>&copy; <span id="copyright-year"></span> Saige The Day &mdash; In loving memory of Aria Saige Reyes</p>
+  </footer>
+
+  <!-- ============================================================
+       JAVASCRIPT — Scroll reveal + hamburger
+  ============================================================ -->
+  <script>
+    document.getElementById('copyright-year').textContent = new Date().getFullYear();
+
+    // Hamburger menu
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('nav-links');
+
+    function setMenuState(isOpen) {
+      navLinks.classList.toggle('is-open', isOpen);
+      hamburger.classList.toggle('is-active', isOpen);
+      hamburger.setAttribute('aria-expanded', String(isOpen));
+      hamburger.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+    }
+
+    function toggleMenu() {
+      const isOpen = !navLinks.classList.contains('is-open');
+      setMenuState(isOpen);
+    }
+
+    setMenuState(false);
+    hamburger.addEventListener('click', toggleMenu);
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        setMenuState(false);
+      });
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && navLinks.classList.contains('is-open')) {
+        setMenuState(false);
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 680 && navLinks.classList.contains('is-open')) {
+        setMenuState(false);
+      }
+    });
+
+    // Scroll-reveal system
+    function initScrollReveal() {
+      const revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale, .stagger');
+
+      // Mark elements already in viewport as visible immediately (no animation)
+      revealElements.forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight + 100 && rect.bottom > -100) {
+          el.classList.add('is-visible');
+        }
+      });
+
+      // Now enable animation class on body so future reveals animate
+      requestAnimationFrame(() => {
+        document.body.classList.add('anim-ready');
+      });
+
+      // Observe remaining hidden elements
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {
+        root: null,
+        rootMargin: '0px 0px -30px 0px',
+        threshold: 0.01
+      });
+
+      revealElements.forEach(el => {
+        if (!el.classList.contains('is-visible')) {
+          observer.observe(el);
+        }
+      });
+
+      // Fallback: on first scroll, reveal anything still hidden in viewport
+      let scrollRevealed = false;
+      window.addEventListener('scroll', function onFirstScroll() {
+        if (scrollRevealed) return;
+        scrollRevealed = true;
+        revealElements.forEach(el => {
+          const rect = el.getBoundingClientRect();
+          if (rect.top < window.innerHeight + 50 && rect.bottom > 0) {
+            el.classList.add('is-visible');
+          }
+        });
+      }, { passive: true });
+    }
+
+    // Run after images start loading and layout is computed
+    if (document.readyState === 'complete') {
+      initScrollReveal();
+    } else {
+      window.addEventListener('load', initScrollReveal);
+    }
+
+    // Parallax on hero images (subtle)
+    const heroImages = document.querySelector('.hero__images');
+    const hero = document.querySelector('.hero');
+
+    if (heroImages && window.innerWidth > 680) {
+      window.addEventListener('scroll', () => {
+        const scrollY = window.scrollY;
+        const heroHeight = hero.offsetHeight;
+        if (scrollY < heroHeight) {
+          const factor = scrollY * 0.08;
+          heroImages.style.transform = `translateY(${factor}px)`;
+        }
+      }, { passive: true });
+    }
+  </script>
+
+</body>
+</html>
